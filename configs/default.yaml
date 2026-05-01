@@ -1,0 +1,26 @@
+nerf:
+  num_samples: 128
+  num_levels: 16
+  near_clip: 0.1
+  far_clip: 100.0
+  network_precision: 16
+  enable_acceleration: true
+
+neural_texture:
+  input_resolution: 64
+  output_resolution: 256
+  scale_factor: 4
+  model_path: "neural_textures/output/model.pt"
+
+denoiser:
+  model_path: "raytracing_denoiser/output/denoiser_final.pt"
+  temporal_alpha: 0.1
+  enable_temporal: true
+  input_channels: 8
+  output_channels: 3
+
+render:
+  width: 1920
+  height: 1080
+  present_mode: "vsync"
+  enable_debug_utils: true
