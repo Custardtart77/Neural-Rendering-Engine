@@ -46,6 +46,8 @@
 
 ## 快速开始
 
+### 基础构建
+
 ```bash
 # 克隆仓库
 git clone https://github.com/yourusername/Neural-Rendering-Engine.git
@@ -58,28 +60,80 @@ make -j$(nproc)
 
 # 运行示例
 ./nerf_renderer --model ../models/lego --output ../output/
-
-# 运行UE5神经纹理插件
-# 将 ue5_neural_textures 插件复制到项目的 Plugins 目录
 ```
+
+### UE5插件使用
+
+#### 1. 插件安装
+
+将 `UE5Plugins` 目录下的所有插件复制到您的UE5项目的 `Plugins` 目录中：
+
+```
+YourUE5Project/
+├── Content/
+├── Source/
+└── Plugins/
+    ├── NeuralRenderingCore/
+    ├── NeuralRenderingNeRF/
+    ├── NeuralRenderingTexture/
+    └── NeuralRenderingDenoiser/
+```
+
+#### 2. 项目配置
+
+在UE5编辑器中打开您的项目，然后：
+
+1. 打开 `Edit → Plugins`
+2. 在搜索框中输入 `Neural`
+3. 启用所有 Neural Rendering 插件
+4. 点击 `Restart Now` 重启编辑器
+
+#### 3. 使用插件
+
+##### NeRF插件使用
+
+1. 在场景中添加 `NeRFActor`
+2. 在 Details 面板中设置 `Model Path` 为 NeRF 模型文件的路径
+3. 调整 `Num Samples` 和 `Enable Acceleration` 参数
+4. 点击 Play 进行测试
+
+##### 神经纹理插件使用
+
+1. 创建一个新的 `NeuralTexture` 资源（右键 → Rendering → NeuralTexture）
+2. 在编辑器中设置 `Input Texture` 为低分辨率源纹理
+3. 调整 `Output Scale` 控制放大倍数（默认4x）
+4. 在材质编辑器中使用 `MaterialExpressionNeuralTexture` 节点
+5. 将创建好的神经纹理直接应用到材质中
+
+##### 降噪器插件使用
+
+1. 在场景中添加 `NeuralDenoiserVolume`
+2. 在 Details 面板中设置 `Model Path` 为降噪模型的路径
+3. 调整 `Temporal Blend` 参数控制时域融合程度
+4. 确保启用了 Ray Tracing（项目设置中）
+5. 在 `Project Settings → Rendering → Post Processing` 中配置降噪参数
 
 ## 项目结构
 
 ```
 Neural-Rendering-Engine/
-├── nerf_renderer/                 # NeRF实时渲染器
+├── UE5Plugins/                    # UE5插件
+│   ├── NeuralRenderingCore/      # 核心依赖模块
+│   ├── NeuralRenderingNeRF/      # NeRF渲染插件
+│   ├── NeuralRenderingTexture/   # 神经纹理插件
+│   └── NeuralRenderingDenoiser/  # 光追降噪插件
+├── nerf_renderer/                # NeRF实时渲染器
 │   ├── include/
 │   ├── src/
 │   └── shaders/
 ├── neural_textures/              # 神经纹理系统
-│   ├── runtime/                   # 运行时库
-│   ├── ue5_plugin/               # UE5插件
+│   ├── runtime/                  # 运行时库
 │   └── training/                 # 训练脚本
-├── raytracing_denoiser/           # 光追降噪器
-│   ├── model/                     # 降噪模型
+├── raytracing_denoiser/          # 光追降噪器
+│   ├── model/                    # 降噪模型
 │   └── vulkan_layer/             # Vulkan集成层
-├── training/                      # 训练脚本与数据集
-├── configs/                       # 配置文件
+├── training/                     # 训练脚本与数据集
+├── configs/                      # 配置文件
 └── README.md
 ```
 
